@@ -9,6 +9,9 @@ name: Check In
 
 on:
   workflow_dispatch:
+  # 自动签到：每 5 天清一次运行历史，把 7 天计时归零（留 2 天余量）
+  schedule:
+    - cron: "0 3 */5 * *"   # UTC 03:00 = 北京 11:00，避开爬虫 00:30 时段
 
 jobs:
   del_runs:
